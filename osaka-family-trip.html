@@ -291,6 +291,15 @@ a{color:inherit;text-decoration:none}
 .refresh.spin{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .conv{padding:16px;margin-top:14px}
+.kj{margin-bottom:14px}
+.kj textarea{resize:none;min-height:56px;font-size:16px;line-height:1.5}
+.kj-out{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .35s,margin .35s}
+.kj-out.on{max-height:420px;opacity:1;margin-top:12px}
+.kj-jp{font-family:var(--ff-jp);font-size:22px;font-weight:700;line-height:1.45;word-break:break-word;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--cyan) 10%,transparent)}
+.kj-ro{font-size:12.5px;color:var(--muted);margin:6px 4px 0}
+.kj-acts{display:flex;gap:8px;margin-top:10px}.kj-acts .btn{flex:1;padding-left:6px;padding-right:6px}
+.kj-msg{font-size:12px;color:var(--muted);margin:8px 2px 0}
+.kj-msg.err{color:var(--pink,#ff2e6a)}
 .money{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--field);border:1px solid var(--line)}
 .money .cur{font-family:var(--ff-disp);font-size:20px;width:30px;text-align:center}
 .money .cur.y{color:var(--pink)}.money .cur.w{color:var(--cyan)}
@@ -582,6 +591,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.04em;
     </div>
 
     <div class="panel" id="p-talk">
+      <div class="card conv kj" style="margin-top:0">
+        <label class="field" style="margin:0"><span>✍️ 하고 싶은 말을 한국어로 써 보세요</span>
+          <textarea id="kjIn" rows="2" placeholder="예) 창가 자리 있나요?" enterkeyhint="go"></textarea></label>
+        <div class="kj-out" id="kjOut" aria-live="polite">
+          <div class="kj-jp" id="kjJp"></div><div class="kj-ro" id="kjRo"></div>
+          <div class="kj-acts"><button class="btn cy" id="kjSay">🔊 듣기</button><button class="btn ghost" id="kjBig">⛶ 크게 보기</button><button class="btn ghost" id="kjCopy">⧉ 복사</button></div>
+        </div>
+        <div class="kj-msg" id="kjMsg">쓰는 대로 일본어 번역이 나와요 · 「번역하고 듣기」를 누르면 바로 읽어줘요</div>
+        <button class="btn cy block" id="kjGo" style="margin-top:10px">번역하고 듣기 🔊</button>
+      </div>
       <div class="notice">🔊 버튼을 누르면 일본어 발음을 들려줘요. 카드를 누르면 화면에 크게 띄워 점원에게 보여줄 수 있어요.</div>
       <div id="phrases"></div>
     </div>
@@ -663,7 +682,7 @@ const PHRASES = [
   ['안녕하세요','こんにちは','konnichiwa'],['감사합니다','ありがとうございます','arigatou gozaimasu'],
   ['이거 주세요','これをください','kore o kudasai'],['얼마예요?','いくらですか？','ikura desu ka?'],
   ['카드 되나요?','カードは使えますか？','kaado wa tsukaemasu ka?'],['면세 되나요?','免税できますか？','menzei dekimasu ka?'],
-  ['두 명이에요','二人です','futari desu'],['추천 메뉴가 뭐예요?','おすすめは何ですか？','osusume wa nan desu ka?'],
+  ['세 명이에요','三人です','sannin desu'],['추천 메뉴가 뭐예요?','おすすめは何ですか？','osusume wa nan desu ka?'],
   ['한국어 메뉴 있나요?','韓国語のメニューはありますか？','kankokugo no menyuu wa arimasu ka?'],
   ['화장실 어디예요?','トイレはどこですか？','toire wa doko desu ka?'],
   ['여기로 가주세요 (택시)','ここまでお願いします','koko made onegai shimasu'],
@@ -1494,7 +1513,7 @@ function parseFlight(text) {
 
 function parseHotel(text) {
   const s = {}, auto = {}, set = (k, v) => { if (v) { s[k] = v; auto[k] = 1; } };
-  // 숙소 이름: "ホテル京阪 なんば グランデ (Hotel Keihan Namba Grande)" → 영문 이름 + 일본어 이름
+  // 숙소 이름: "ホテル〇〇 なんば (Hotel OO Namba)" → 영문 이름 + 일본어 이름
   const nb = labelBlock(text, ['Property', '숙소명', '숙소 이름', '숙소', '호텔명', '호텔 이름', 'Property Name', 'Hotel Name', 'Hotel'], 4);
   if (nb.length) {
     const joined = nb.join(' '), pm = joined.match(/\(([^()]{3,80})\)/);
@@ -1680,6 +1699,49 @@ function speak(t, btn) {
 }
 $('#phrases').innerHTML = PHRASES.map((p, i) => `<div class="card phrase reveal" style="--d:${i * 40}ms" data-ph="${i}"><div class="grow"><div class="ko">${p[0]}</div><div class="jpt">${p[1]}</div><div class="ro">${p[2]}</div></div><button class="spk" data-say="${i}" aria-label="발음 듣기">🔊</button></div>`).join('');
 $('#phrases').addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) return speak(PHRASES[s.dataset.say][1], s); const c = e.target.closest('[data-ph]'); if (c) { const p = PHRASES[c.dataset.ph]; showBig('', p[1], p[0], p[1]); } });
+/* 직접 쓰는 한국어 → 일본어 번역 + 음성 */
+const kjCache = store.get('kj', {});
+function translateKoJa(text) {
+  const key = String(text || '').trim(); if (!key) return Promise.resolve(null);
+  if (kjCache[key]) return Promise.resolve(kjCache[key]);
+  return (async () => {
+    const tries = [
+      ['https://translate.googleapis.com/translate_a/single?client=gtx&sl=ko&tl=ja&dt=t&dt=rm&q=' + encodeURIComponent(key), j => {
+        if (!Array.isArray(j) || !Array.isArray(j[0])) return null;
+        const jp = j[0].filter(x => x && typeof x[0] === 'string').map(x => x[0]).join('').trim();
+        const rm = (j[0].find(x => x && x[0] == null && typeof x[2] === 'string') || [])[2] || '';
+        return jp ? {jp, ro: rm} : null; }],
+      ['https://api.mymemory.translated.net/get?langpair=ko|ja&q=' + encodeURIComponent(key), j => j && j.responseData && j.responseData.translatedText ? {jp: j.responseData.translatedText.trim(), ro: ''} : null]
+    ];
+    for (const [u, pick] of tries) {
+      try { const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 7000); const r = await fetch(u, {signal: ctl.signal}); clearTimeout(tm); if (!r.ok) continue; const v = pick(await r.json()); if (v && v.jp && v.jp !== key) { kjCache[key] = v; const ks = Object.keys(kjCache); if (ks.length > 60) delete kjCache[ks[0]]; store.set('kj', kjCache, true); return v; } } catch (e) {}
+    }
+    return null;
+  })();
+}
+(() => {
+  const inp = $('#kjIn'), out = $('#kjOut'), msg = $('#kjMsg'), MSG0 = msg.textContent;
+  let cur = null, timer = null, seq = 0;
+  const setMsg = (t, err) => { msg.textContent = t; msg.classList.toggle('err', !!err); };
+  async function run(andSpeak) {
+    const v = inp.value.trim(); clearTimeout(timer);
+    if (!v) { cur = null; out.classList.remove('on'); setMsg(MSG0); return; }
+    if (cur && cur.ko === v) { if (andSpeak) speak(cur.jp, $('#kjSay')); return; }
+    const my = ++seq; setMsg('번역하는 중…');
+    const r = await translateKoJa(v); if (my !== seq || inp.value.trim() !== v) return;
+    if (!r) { setMsg(navigator.onLine === false ? '인터넷에 연결되어 있어야 번역할 수 있어요' : '번역하지 못했어요. 잠시 후 다시 눌러 주세요', true); return; }
+    cur = {ko: v, jp: r.jp, ro: r.ro}; $('#kjJp').textContent = r.jp; $('#kjRo').textContent = r.ro; out.classList.add('on'); setMsg('');
+    if (andSpeak) speak(r.jp, $('#kjSay'));
+  }
+  // iOS는 터치 순간에만 음성을 허용해서, 누르는 즉시 음성 엔진을 깨워 둠
+  const unlock = () => { try { if ('speechSynthesis' in window && !(cur && cur.ko === inp.value.trim())) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {} };
+  inp.addEventListener('input', () => { clearTimeout(timer); if (!inp.value.trim()) return run(false); timer = setTimeout(() => run(false), 700); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); unlock(); run(true); } });
+  $('#kjGo').onclick = () => { unlock(); run(true); };
+  $('#kjSay').onclick = e => cur && speak(cur.jp, e.currentTarget);
+  $('#kjBig').onclick = () => cur && showBig('', cur.jp, cur.ko, cur.jp);
+  $('#kjCopy').onclick = () => cur && copy(cur.jp);
+})();
 function showBig(lead, main, sub, sayText) {
   openSheet(`<div class="show-big">${lead ? `<div class="lead">${esc(lead)}</div>` : ''}<div class="main">${esc(main)}</div><div class="muted">${esc(sub || '')}</div></div>
     <div class="sheet-acts"><button class="btn cy" id="sb_say">🔊 읽어주기</button><button class="btn ghost" id="sb_copy">⧉ 복사</button></div>`);
@@ -1712,7 +1774,7 @@ $('#importJson').onchange = async e => {
   try { const p = JSON.parse(await f.text()); if (!p.data) throw 0; if (!confirm('백업 내용으로 지금 데이터를 덮어쓸까요?')) return; Object.entries(p.data).forEach(([k, v]) => { if (DATA_KEYS.includes(k)) store.set(k, v); }); await restoreFiles(p.files); location.reload(); }
   catch (x) { toast('백업 파일을 읽지 못했어요'); }
 };
-$('#wipe').onclick = async () => { if (!confirm('일정·바우처·체크리스트·가계부 등 이 기기에 저장된 모든 데이터를 지울까요? 되돌릴 수 없어요.')) return; DATA_KEYS.concat(['meta', 'tab']).forEach(k => store.del(k)); await fileDB.clear(); location.reload(); };
+$('#wipe').onclick = async () => { if (!confirm('일정·바우처·체크리스트·가계부 등 이 기기에 저장된 모든 데이터를 지울까요? 되돌릴 수 없어요.')) return; DATA_KEYS.concat(['meta', 'tab', 'kj']).forEach(k => store.del(k)); await fileDB.clear(); location.reload(); };
 function updateSaved() { const m = store.get('meta', null); $('#lastSaved').textContent = m && m.u ? `마지막 변경: ${new Date(m.u).toLocaleString('ko-KR')}` : ''; }
 
 /* =====================================================================
