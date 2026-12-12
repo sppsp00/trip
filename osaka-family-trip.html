@@ -263,6 +263,40 @@ a{color:inherit;text-decoration:none}
 .stay b{display:block;font-family:var(--ff-disp);font-size:20px}
 .stay small{color:var(--muted);font-size:12px;font-weight:700}
 .stay .arrow{font-size:12px;color:var(--muted);font-weight:700}
+.hotel-hero.tour-hero{background:
+   radial-gradient(circle at 0 100%,transparent 18px,rgba(255,255,255,.10) 19px 21px,transparent 22px) 0 0/40px 20px,
+   radial-gradient(circle at 20px 100%,transparent 18px,rgba(255,255,255,.10) 19px 21px,transparent 22px) 0 10px/40px 20px,
+   linear-gradient(135deg,#ff9a1f,#e6397a 58%,#7c4dff)}
+.hotel-hero .sub{margin-top:6px;font-size:13px;opacity:.92;line-height:1.5}
+.bkl{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.bkl button{font:inherit;font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:5px 10px;border-radius:10px;border:1px dashed var(--line);background:var(--field);color:inherit;cursor:pointer}
+.bkl button:active{transform:scale(.97)}
+.crs-t{margin:4px 20px 8px;font-size:13px;font-weight:900;color:var(--muted);display:flex;align-items:center;gap:8px}
+.crs{margin:0 20px 14px;position:relative}
+.crs::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--pink),var(--violet));opacity:.35;border-radius:2px}
+.cg{margin:12px 0 4px 34px;font-size:12px;font-weight:800;color:var(--cyan)}
+.ci{position:relative;padding-left:34px}
+.ci .dot{position:absolute;left:6px;top:11px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--pink),var(--violet));box-shadow:0 0 0 4px var(--card-solid,#fff)}
+.ci > button{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:11px 4px 11px 0;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.4}
+.ci > button .tx{flex:1;min-width:0}
+.ci > button .chev{flex:0 0 auto;transition:transform .3s;color:var(--muted);font-size:12px}
+.ci.open > button .chev{transform:rotate(180deg)}
+.ci .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.ci.open .bd{grid-template-rows:1fr}
+.ci .bd > div{overflow:hidden}
+.ci .bd p{margin:0 0 12px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.6;color:var(--ink,inherit);background:color-mix(in srgb,var(--cyan) 9%,transparent)}
+.ci + .ci{border-top:1px dashed var(--line)}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal a{flex:0 0 100%;scroll-snap-align:center;display:block}
+.gal img{width:100%;max-height:66dvh;object-fit:contain;border-radius:16px;border:1px solid var(--line);background:#fff;display:block}
+.gal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.gal-nav .btn{flex:0 0 auto}
+.gal-dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.gal-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .25s}
+.gal-dots i.on{background:var(--pink);width:20px;border-radius:4px}
+.ocr-bar{height:6px;border-radius:99px;background:var(--field);overflow:hidden;margin:14px 0}
+.ocr-bar i{display:block;height:100%;width:8%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .5s}
 .rows{padding:8px 20px 14px}
 .rows .r{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .rows .r:last-child{border-bottom:0}
@@ -509,10 +543,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.04em;
       <p>바우처를 올리면 내용을 자동으로 채워줘요</p>
     </div>
     <label class="drop reveal" id="drop">
-      <input type="file" id="fileIn" accept="application/pdf,image/*" hidden>
+      <input type="file" id="fileIn" accept="application/pdf,image/*" multiple hidden>
       <span class="e">📄</span>
-      <b>바우처 PDF 올리기</b>
-      <small>항공권 e-티켓 · 아고다 숙소 바우처를 읽어서<br>편명·시간·예약번호를 자동으로 채워요</small>
+      <b>바우처 PDF · 투어 캡처 올리기</b>
+      <small>항공권 e-티켓 · 아고다 숙소 바우처 · 버스투어 캡처 이미지를 읽어서<br>편명·시간·예약번호를 자동으로 채워요</small>
     </label>
 
     <div class="wrap"><div class="sec-title"><h3>✈️ 항공권</h3><button class="chip" id="addFlight">+ 직접 추가</button></div></div>
@@ -520,6 +554,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.04em;
 
     <div class="wrap"><div class="sec-title"><h3>🏨 숙소</h3><button class="chip" id="addHotel">+ 직접 추가</button></div></div>
     <div id="hotels"></div>
+
+    <div class="wrap"><div class="sec-title"><h3>🚌 버스투어</h3><div style="display:flex;gap:8px"><label class="chip" style="cursor:pointer">+ 이미지로 추가<input type="file" id="tourIn" accept="image/*" multiple hidden></label><button class="chip" id="addTour">+ 직접 추가</button></div></div></div>
+    <div id="tours"></div>
+    <input type="file" id="tourAdd" accept="image/*" multiple hidden>
 
     <div class="wrap"><div class="sec-title"><h3>📎 기타 문서</h3><label class="chip" style="cursor:pointer">+ 파일 추가<input type="file" id="docIn" accept="application/pdf,image/*" hidden></label></div></div>
     <div id="docs"></div>
@@ -741,7 +779,7 @@ const md = d => d ? `${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]}
 const mdShort = d => d ? `${d.getMonth() + 1}.${d.getDate()}` : '';
 const won = n => '₩' + Math.round(n).toLocaleString('ko-KR');
 const yen = n => '¥' + Math.round(n).toLocaleString('ko-KR');
-const DATA_KEYS = ['trip','plan','done','flights','hotels','docs','check','exp','rate','rateManual','tr','tips','tipsHidden'];
+const DATA_KEYS = ['trip','plan','done','flights','hotels','docs','check','exp','rate','rateManual','tr','tips','tipsHidden','tours'];
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem('trip:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -864,6 +902,7 @@ let done = store.get('done', {});
 let flights = store.get('flights', null) || withIds(DEFAULT_FLIGHTS);
 let hotels = store.get('hotels', null) || withIds(DEFAULT_HOTELS);
 let docs = store.get('docs', []);
+let tours = store.get('tours', []);
 let check = store.get('check', null) || DEFAULT_CHECK.map(([c, t]) => ({id: uid(), cat: c, text: t, on: false}));
 let exps = store.get('exp', []);
 let rateState = store.get('rate', null);
@@ -1306,7 +1345,7 @@ function renderDocs() {
   $('#docs').innerHTML = docs.length ? docs.map(d => `<div class="card doc"><div class="ic">${/pdf/.test(d.type) ? '📄' : '🖼️'}</div><div class="grow"><b>${esc(d.name)}</b><small>${new Date(d.at).toLocaleDateString('ko-KR')} 추가</small></div><button class="btn sm" data-file="${d.fileId}">열기</button><button class="x" data-ddel="${d.id}" aria-label="삭제">✕</button></div>`).join('')
     : `<p class="muted" style="margin:0 20px;font-size:13px">여행자보험 증서, USJ 티켓, 패스 QR 등을 보관해두세요.</p>`;
 }
-function renderPass() { renderFlights(); renderHotels(); renderDocs(); observe($('#view-pass')); fillTr($('#hotels')); if ($('#transLinks')) renderTrans(); }
+function renderPass() { renderFlights(); renderHotels(); renderTours(); renderDocs(); observe($('#view-pass')); fillTr($('#hotels')); if ($('#transLinks')) renderTrans(); }
 
 $('#view-pass').addEventListener('click', e => {
   const c = e.target.closest('[data-copy]'); if (c) return copy(c.dataset.copy);
@@ -1314,10 +1353,15 @@ $('#view-pass').addEventListener('click', e => {
   const fe = e.target.closest('[data-fedit]'); if (fe) return editFlight(flights.find(x => x.id === fe.dataset.fedit));
   const he = e.target.closest('[data-hedit]'); if (he) return editHotel(hotels.find(x => x.id === he.dataset.hedit));
   const sh = e.target.closest('[data-show]'); if (sh) { const h = hotels.find(x => x.id === sh.dataset.show); return showBig('この住所までお願いします。', h.address, h.name + (h.nameJp ? ' · ' + h.nameJp : '')); }
+  const ci = e.target.closest('.ci > button'); if (ci) { const it = ci.parentElement, o = it.classList.toggle('open'); ci.setAttribute('aria-expanded', o); return; }
+  const tg = e.target.closest('[data-tgal]'); if (tg) { const t = tours.find(x => x.id === tg.dataset.tgal); return openGallery(t.fileIds || [], t.name || '버스투어'); }
+  const ta = e.target.closest('[data-tadd]'); if (ta) { tourAddId = ta.dataset.tadd; return $('#tourAdd').click(); }
+  const te = e.target.closest('[data-tedit]'); if (te) return editTour(tours.find(x => x.id === te.dataset.tedit));
   const dd = e.target.closest('[data-ddel]'); if (dd) { if (!confirm('이 문서를 삭제할까요?')) return; const d = docs.find(x => x.id === dd.dataset.ddel); docs = docs.filter(x => x !== d); store.set('docs', docs); fileDB.del(d.fileId); renderDocs(); toast('삭제했어요'); }
 });
 $('#addFlight').onclick = () => editFlight(null);
 $('#addHotel').onclick = () => editHotel(null);
+$('#addTour').onclick = () => editTour(null);
 $('#docIn').onchange = async e => { const file = e.target.files[0]; e.target.value = ''; if (!file) return; const fid = uid(); await fileDB.put(fid, {name: file.name, type: file.type, blob: file}); docs.push({id: uid(), name: file.name, type: file.type, fileId: fid, at: Date.now()}); store.set('docs', docs); renderDocs(); toast('문서를 보관했어요 📎'); };
 
 async function openFile(id) {
@@ -1332,7 +1376,7 @@ async function openFile(id) {
 function formSheet({title, desc, notice, fields, obj, onSave, onDelete}) {
   openSheet(`<h3>${title}</h3>${desc ? `<p class="desc">${desc}</p>` : ''}${notice || ''}
     ${fields.map(row => `<div class="${row.length > 1 ? 'row2' : ''}">${row.map(f => `<label class="field ${f.auto ? 'auto' : ''}"><span>${f.label}${f.auto ? ' <b style="color:var(--cyan)">· 자동</b>' : ''}</span>
-      ${f.type === 'select' ? `<select data-k="${f.k}">${f.options.map(o => `<option ${o === obj[f.k] ? 'selected' : ''}>${o}</option>`).join('')}</select>` : `<input data-k="${f.k}" type="${f.type || 'text'}" value="${esc(obj[f.k])}" placeholder="${esc(f.ph || '')}">`}
+      ${f.type === 'select' ? `<select data-k="${f.k}">${f.options.map(o => `<option ${o === obj[f.k] ? 'selected' : ''}>${o}</option>`).join('')}</select>` : f.type === 'textarea' ? `<textarea data-k="${f.k}" rows="${f.rows || 6}" placeholder="${esc(f.ph || '')}" style="resize:vertical;line-height:1.5">${esc(obj[f.k])}</textarea>` : `<input data-k="${f.k}" type="${f.type || 'text'}" value="${esc(obj[f.k])}" placeholder="${esc(f.ph || '')}">`}
       ${f.hint ? `<small class="hint">${f.hint}</small>` : ''}</label>`).join('')}</div>`).join('')}
     <div class="sheet-acts">${onDelete ? '<button class="btn ghost danger" id="fs_del">삭제</button>' : ''}<button class="btn pri" id="fs_save">저장</button></div>`);
   $('#fs_save').onclick = () => { const o = {...obj}; $$('#sheetBody [data-k]').forEach(i => o[i.dataset.k] = i.value.trim()); onSave(o); };
@@ -1366,6 +1410,198 @@ function editHotel(h, auto = {}, notice = '') {
     onSave: v => { hotels = hotels.filter(x => x.name !== '숙소 이름 (샘플)' || x.id === v.id); const i = hotels.findIndex(x => x.id === v.id); if (i >= 0) hotels[i] = v; else hotels.push(v); hotels.sort((a, b) => (a.checkIn || '').localeCompare(b.checkIn || '')); store.set('hotels', hotels); closeSheet(); renderPass(); toast('숙소를 저장했어요 🏨'); },
     onDelete: isNew ? null : () => { hotels = hotels.filter(x => x.id !== o.id); store.set('hotels', hotels); closeSheet(); renderPass(); toast('삭제했어요'); }});
 }
+
+/* =====================================================================
+   🚌 버스투어
+   ===================================================================== */
+let tourAddId = null;
+const KYOTO_URL = 'https://experiences.myrealtrip.com/products/3425896';
+/* 교토 버스투어(아라시야마·금각사·여우 신사·청수사) 코스: 줄마다 「제목 | 내용」, 「# 이름」은 구간 제목 */
+const KYOTO_COURSE = [
+'# 아침 집합',
+'출발 · 만남 | 집합 장소는 오사카 닛폰바시역 근처 츠루동탄 소에몬초점 앞이에요. 투어 당일 오전 8시 40분부터 8시 50분 사이에 모여요. 담당 안내원이 「여행 한 그릇」 깃발을 들고 서 있을 거예요.',
+'# 아라시야마 (모두 합쳐 약 170분)',
+'도게츠교 | 교토 아라시야마를 대표하는 다리예요. 가마쿠라 시대의 왕이 이곳에서 뱃놀이를 하다가 달이 다리 위를 건너는 것 같다고 해서 「달이 건너는 다리」라는 뜻의 이름이 붙었다고 해요. 다리 아래로는 교토를 대표하는 강인 카츠라강이 흘러요.',
+'아라시야마 거리 | 관광지답게 인력거가 곳곳에 다니고, 옛 일본의 분위기가 그대로 남아 있는 거리예요. 교토에서만 살 수 있는 기념품 가게와 맛집이 줄지어 있어요.',
+'대나무 숲 | 키 큰 대나무가 빽빽하고 웅장하게 서 있는 숲길이에요. 걷는 것만으로도 마음이 풍요로워지는 곳이에요.',
+'텐류지 | 아라시야마에 있는 사찰로, 전통 양식의 정원이 유명해요. 유네스코 세계문화유산으로 등록되어 있고 경치가 매우 아름다워요.',
+'# 금각사 (약 50분)',
+'금각사 | 옻칠한 건물 위에 금박을 입혀서 눈부시게 빛나는 교토의 대표 명소예요. 사계절 내내 풍경이 아름다워요. 입장료는 투어 요금에 포함되지 않고 성인 기준 500엔이에요.',
+'# 후시미 이나리 · 여우 신사 (약 60분)',
+'여우 신사 | 교토 후시미구에 있는 신사로, 주황색 문인 토리이가 수천 개 늘어서 있기로 유명해요.',
+'토리이 | 토리이는 속세와 신성한 곳을 이어주는 문이라는 뜻이에요. 지금은 소원을 지켜주는 의미로도 여겨져요. 이곳에는 토리이가 약 3,000개 세워져 있어요.',
+'본당 | 일본 전국에 여우 신사가 3만 곳쯤 있는데, 그중 후시미구에 있는 곳이 본당이에요. 여우는 예로부터 동양에서 오곡이 풍성하게 자라도록 돕는 신의 사자로 여겨졌고, 여우 신사가 있는 지역은 풍년이 든다고 믿어서 이렇게 많이 생겼다고 해요.',
+'# 청수사 (약 100분)',
+'청수사 | 고즈넉한 거리를 지나 인왕문을 통과하면 일본에서 가장 높은 탑이 본당 입구에서 맞아줘요. 이곳에서 교토 시내도 내려다볼 수 있어요. 입장료는 투어 요금에 포함되지 않고 성인 기준 500엔이에요.',
+'지슈 신사 | 청수사 안에 있는 인연의 신사예요. 사랑을 바라거나 지금 사랑하는 사람이 사랑에 대한 소원을 빌면 이루어진다는 이야기가 있어요.',
+'오토와 폭포 | 세 줄기로 떨어지는 물이 각각 건강, 사랑, 학업을 뜻해요. 원하는 물을 마시면 그 소원이 이루어진다고 해요.',
+'산넨자카 · 니넨자카 | 청수사 아래 골목길이에요. 니넨자카에는 일본풍 스타벅스가 있어요(경주의 스타벅스와 비슷한 분위기). 두 길 모두 녹차, 그릇, 야쓰하시, 츠케모노(일본식 밑반찬) 같은 교토 기념품을 팔고, 골목마다 일본 골목 특유의 감성이 담겨 있어요.',
+'# 돌아오는 길',
+'경유지 · 우메다 | 처음 탔던 곳에 내리기 전에 오사카 우메다를 경유해요. 숙소가 우메다이거나 저녁을 우메다에서 보내고 싶은 사람을 위해 이 투어만 제공하는 경유 서비스예요.',
+'도착 | 오후 7시 10분쯤 처음 탔던 닛폰바시역 츠루동탄 소에몬초점 앞에 내려요. 돌아오는 길에 안내원이 여행에 필요한 여러 정보를 알려 주고, 한 사람씩 질문도 받아서 만족스러운 여행이 되도록 도와줘요.'
+].join('\n');
+
+function courseParse(txt) {
+  const out = [];
+  String(txt || '').split('\n').forEach(l => { l = l.trim(); if (!l) return; if (l[0] === '#') { out.push({g: l.replace(/^#+\s*/, '')}); return; } const i = l.indexOf('|'); out.push(i < 0 ? {t: l} : {t: l.slice(0, i).trim(), d: l.slice(i + 1).trim()}); });
+  return out;
+}
+const courseText = items => (items || []).map(x => x.g != null ? '# ' + x.g : (x.d ? `${x.t} | ${x.d}` : x.t)).join('\n');
+const bookingList = s => String(s || '').split(/[\s,，·/]+/).filter(Boolean);
+
+function renderCourse(items) {
+  if (!items || !items.length) return '';
+  let n = 0, html = '';
+  items.forEach(x => {
+    if (x.g != null) { html += `<div class="cg">${esc(x.g)}</div>`; return; }
+    n++;
+    html += `<div class="ci"><span class="dot">${n}</span><button type="button" aria-expanded="false"><span class="tx">${esc(x.t)}</span>${x.d ? '<span class="chev">▼</span>' : ''}</button>${x.d ? `<div class="bd"><div><p>${esc(x.d)}</p></div></div>` : ''}</div>`;
+  });
+  return `<div class="crs-t">🗺️ 코스 <small class="muted" style="font-weight:600">소제목을 누르면 내용이 펼쳐져요</small></div><div class="crs">${html}</div>`;
+}
+function renderTours() {
+  $('#tours').innerHTML = tours.length ? tours.map((t, k) => {
+    const d = parseD(t.date), bk = bookingList(t.booking), n = (t.fileIds || []).length;
+    const rows = [];
+    if (bk.length) rows.push(['예약번호', `<div class="bkl">${bk.map(b => `<button type="button" data-copy="${esc(b)}">${esc(b)} ⧉</button>`).join('')}</div>`]);
+    [['인원', t.guests], ['안내', t.lang], ['만나는 곳', t.meetPlace], ['포함', t.includes], ['불포함·현장', t.excludes], ['메모', t.note]].forEach(([l, v]) => { if (v) rows.push([l, esc(v)]); });
+    const q = String(t.meetPlace || '').replace(/^일본\s*관서지방\s*/, '');
+    return `<article class="card hotel tour reveal" style="--d:${k * 80}ms">
+      <div class="hotel-hero tour-hero"><span class="tag">🚌 버스투어</span><h3>${esc(t.name || '버스투어')}</h3>${t.course ? `<div class="sub">${esc(t.course)}</div>` : ''}</div>
+      <div class="stay"><div><small>날짜</small><b>${d ? mdShort(d) : '-'}</b><small>${d ? WD[d.getDay()] + '요일' : ''}</small></div><div class="arrow">── ${esc(t.duration || '')} ──▶</div><div><small>모이는 시간</small><b>${esc(t.meetTime || '-')}</b><small>집합</small></div></div>
+      <div class="rows">${rows.map(r => `<div class="r"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+      ${renderCourse(t.courseItems)}
+      <div class="card-acts">${q ? `<a class="btn sm" href="${esc(mapUrl(q))}" target="_blank" rel="noopener">📍 모이는 곳 지도</a><a class="btn sm" href="${esc(dirUrl(q))}" target="_blank" rel="noopener">🧭 길찾기</a>` : ''}
+        ${bk.length ? `<button class="btn sm" data-copy="${esc(bk.join('\n'))}">⧉ 예약번호 전체</button>` : ''}
+        ${t.url ? `<a class="btn sm" href="${esc(t.url)}" target="_blank" rel="noopener">🔗 상품 페이지</a>` : ''}
+        ${n ? `<button class="btn sm" data-tgal="${t.id}">📎 원본 보기 (${n}장)</button>` : ''}
+        <button class="btn sm" data-tadd="${t.id}">＋ 이미지</button>
+        <button class="btn sm" data-tedit="${t.id}">✎ 수정</button></div>
+    </article>`; }).join('') : `<div class="empty"><div class="e">🚌</div>등록된 버스투어가 없어요<br><small>‘+ 이미지로 추가’로 예약 캡처를 올려 보세요</small></div>`;
+}
+function editTour(t, auto = {}, notice = '') {
+  const isNew = !t || !tours.includes(t);
+  const o = {...(t || {id: uid(), fileIds: []}), courseTxt: courseText(t && t.courseItems)};
+  const A = k => !!auto[k];
+  formSheet({title: isNew ? '버스투어 추가' : '버스투어 수정', desc: '예약번호가 여러 개면 쉼표(,)로 구분해 주세요.', notice, obj: o,
+    fields: [[{k: 'name', label: '투어 이름', auto: A('name')}], [{k: 'course', label: '코스 한 줄 요약', ph: '아라시야마 · 금각사 · …', auto: A('course')}],
+      [{k: 'date', label: '날짜', type: 'date', auto: A('date')}, {k: 'meetTime', label: '모이는 시간', type: 'time', auto: A('meetTime')}],
+      [{k: 'meetPlace', label: '모이는 장소', auto: A('meetPlace'), hint: '‘지도’ 버튼이 이 장소로 연결돼요'}],
+      [{k: 'booking', label: '예약번호', auto: A('booking'), hint: '여러 개면 쉼표(,)로 구분'}],
+      [{k: 'guests', label: '인원', ph: '3명', auto: A('guests')}, {k: 'duration', label: '소요 시간', ph: '10시간 10분', auto: A('duration')}],
+      [{k: 'lang', label: '안내 언어', auto: A('lang')}], [{k: 'includes', label: '포함', auto: A('includes')}], [{k: 'excludes', label: '불포함 · 현장 결제', auto: A('excludes')}],
+      [{k: 'courseTxt', label: '코스 상세', type: 'textarea', rows: 9, auto: A('courseTxt'), hint: '줄마다 「제목 | 내용」으로 쓰면 소제목 아래에 내용이 펼쳐져요. 「# 구간 이름」은 구간 제목이에요.'}],
+      [{k: 'url', label: '상품 페이지 주소 (선택)', type: 'url', auto: A('url')}], [{k: 'note', label: '메모'}]],
+    onSave: v => { v.courseItems = courseParse(v.courseTxt); delete v.courseTxt; v.booking = bookingList(v.booking).join(', ');
+      const i = tours.findIndex(x => x.id === v.id); if (i >= 0) tours[i] = v; else tours.push(v); tours.sort((a, b) => ((a.date || '') + (a.meetTime || '')).localeCompare((b.date || '') + (b.meetTime || ''))); store.set('tours', tours); closeSheet(); renderPass(); toast('버스투어를 저장했어요 🚌'); },
+    onDelete: isNew ? null : () => { (o.fileIds || []).forEach(id => fileDB.del(id)); tours = tours.filter(x => x.id !== o.id); store.set('tours', tours); closeSheet(); renderPass(); toast('삭제했어요'); }});
+}
+
+/* 원본 이미지 넘겨보기 */
+async function openGallery(ids, title) {
+  const recs = []; for (const id of ids) { const r = await fileDB.get(id); if (r && r.blob) recs.push({r, url: URL.createObjectURL(r.blob)}); }
+  if (!recs.length) { toast('파일을 찾을 수 없어요'); return; }
+  openSheet(`<h3>📎 ${esc(title)}</h3><p class="desc">옆으로 넘겨 보세요 · 이미지를 누르면 크게 열려요 (<b id="gCnt">1</b>/${recs.length})</p>
+    <div class="gal" id="gal">${recs.map((x, i) => `<a href="${x.url}" target="_blank" rel="noopener"><img src="${x.url}" alt="${i + 1}번째 이미지"></a>`).join('')}</div>
+    <div class="gal-nav"><button class="btn ghost sm" id="gPrev">‹ 이전</button><div class="gal-dots" id="gDots">${recs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div><button class="btn ghost sm" id="gNext">다음 ›</button></div>`);
+  const gal = $('#gal'), dots = $$('#gDots i'); let cur = 0;
+  const go1 = i => { cur = Math.max(0, Math.min(recs.length - 1, i)); gal.scrollTo({left: cur * gal.clientWidth, behavior: 'smooth'}); };
+  gal.addEventListener('scroll', () => { const i = Math.round(gal.scrollLeft / (gal.clientWidth || 1)); if (i !== cur || !dots[i].classList.contains('on')) { cur = i; dots.forEach((d, k) => d.classList.toggle('on', k === i)); $('#gCnt').textContent = i + 1; } }, {passive: true});
+  $('#gPrev').onclick = () => go1(cur - 1); $('#gNext').onclick = () => go1(cur + 1);
+}
+
+/* 이미지 글자 읽기 (폰 안에서 처리, 이미지는 어디로도 전송되지 않음) */
+let tessP = null;
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (tessP) return tessP;
+  tessP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload = () => window.Tesseract ? res(window.Tesseract) : rej(new Error('read')); s.onerror = () => { tessP = null; rej(new Error('offline')); }; document.head.appendChild(s); });
+  return tessP;
+}
+async function ocrImages(files, onProg) {
+  const T = await loadTesseract(); let out = '', w = null;
+  try {
+    w = await T.createWorker(['kor', 'eng']);
+    for (let i = 0; i < files.length; i++) { onProg(i, files.length); const {data} = await w.recognize(files[i]); out += '\n' + data.text; }
+    onProg(files.length, files.length);
+  } finally { try { if (w) await w.terminate(); } catch (e) {} }
+  return out;
+}
+function parseTour(text, yearHint) {
+  const s = {}, auto = {}, set = (k, v) => { if (v) { s[k] = v; auto[k] = 1; } };
+  const t = String(text || '').replace(/\r/g, ''), lines = t.split('\n').map(x => x.trim()).filter(Boolean);
+  // 예약번호 (사람마다 따로 발급되면 여러 개)
+  const bk = []; for (const m of t.matchAll(/E\s?X\s?P\s?[-–—]?\s?(\d{8})\s?[-–—]?\s?(\d{4,10})/gi)) { const v = `EXP-${m[1]}-${m[2]}`; if (!bk.includes(v)) bk.push(v); }
+  bk.sort(); set('booking', bk.join(', ')); if (bk.length) set('guests', bk.length + '명');
+  // 날짜: 「2027년」 아래의 「02월 26일 (금)」, 예약 생성 일시는 제외. 요일로 연도를 검증
+  const WDK = '일월화수목금토';
+  for (const m of t.matchAll(/(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*\(\s*([일월화수목금토])\s*\)/g)) {
+    const ls = t.lastIndexOf('\n', m.index) + 1, le = t.indexOf('\n', m.index), line = t.slice(ls, le < 0 ? undefined : le);
+    if (/년|KST|예약\s*생성/.test(line)) continue;
+    const before = [...t.slice(0, m.index).matchAll(/(\d{4})\s*년/g)].pop(), y0 = before ? +before[1] : yearHint;
+    const mo = +m[1], dd = +m[2], wd = WDK.indexOf(m[3]);
+    const y = [y0, yearHint, yearHint + 1, y0 - 1, y0 + 1].find(y => y && new Date(y, mo - 1, dd).getDay() === wd);
+    if (y) { set('date', `${y}-${pad(mo)}-${pad(dd)}`); break; }
+  }
+  // 만나는 시간
+  const mt = /만나는\s*시간\s*\n+\s*(오전|오후)?\s*(\d{1,2})\s*(?:시|:)\s*(\d{1,2})?/.exec(t);
+  if (mt) { let h = +mt[2]; if (mt[1] === '오후' && h < 12) h += 12; set('meetTime', `${pad(h)}:${pad(+mt[3] || 0)}`); }
+  // 만나는 장소
+  const li = lines.findIndex(l => /^만나는\s*장소/.test(l)), after = li >= 0 ? lines.slice(li + 1) : lines;
+  let place = after.find(l => /^일본\s/.test(l) && l.length > 8);
+  if (!place) place = after.find(l => !/주소복사|Google|Map data/i.test(l) && (l.match(/[가-힣]/g) || []).length >= 6 && (l.match(/[가-힣]/g) || []).length / l.length > .6);
+  set('meetPlace', place);
+  const du = /(\d+)\s*시간(?:\s*(\d+)\s*분)?\s*소요/.exec(t); if (du) set('duration', `${du[1]}시간${du[2] ? ' ' + du[2] + '분' : ''}`);
+  const lg = /(한국어|영어|일본어|중국어)/.exec(t); if (lg) set('lang', lg[1]);
+  // 상품 이름 (줄바꿈으로 끊긴 제목 이어 붙이기)
+  const ti = lines.findIndex(l => /\[[^\]]{1,20}\]/.test(l) && /[가-힣]{2}/.test(l) && !/예약/.test(l));
+  if (ti >= 0) {
+    let L = lines[ti].slice(lines[ti].indexOf('[')), nx = lines[ti + 1];
+    if (nx && !/[…]|\.{2}/.test(L) && !/^\[/.test(nx) && /,/.test(nx)) L += nx.replace(/^[A-Za-z0-9\s]{1,4}(?=[가-힣])/, '');
+    L = L.replace(/[.…\s]+$/, '').replace(/,(?=\S)/g, ', ').replace(/\s{2,}/g, ' ').trim();
+    set('name', L);
+    const parts = L.replace(/^\[[^\]]*\]\s*/, '').split(',').map(x => x.trim()).filter(x => x && !/사진|촬영/.test(x));
+    if (parts.length) { parts[parts.length - 1] = parts[parts.length - 1].replace(/\s*교토.*$|\s*버스.*$/, ''); set('course', parts.filter(x => x.length > 1 && x.length < 14).join(' · ')); }
+  }
+  // 포함 / 불포함
+  const sec = (a, b) => { const i = lines.findIndex(l => a.test(l)); if (i < 0) return []; const out = []; for (let k = i + 1; k < lines.length; k++) { if (b.test(lines[k])) break; out.push(lines[k]); } return out; };
+  const clean = l => l.replace(/^[\s>»✓✔✕×•·\-–—]*(?:[VvXx]{1,2}\s+)?[\s\-–—]*/, '').trim();
+  const uniq = a => a.filter((x, i) => a.indexOf(x) === i);
+  const inc = uniq(sec(/^포함\s*사항/, /^(불포함|필수)/).map(clean).filter(x => /[가-힣]/.test(x) && x.length > 1));
+  const exc = uniq(sec(/^불포함\s*사항/, /^필수/).map(clean).filter(x => /[가-힣]/.test(x) && x.length > 1));
+  set('includes', inc.join(' · ')); set('excludes', exc.join(' · '));
+  // 알려진 상품이면 코스를 자동으로 채움
+  if (/아라시야/.test(t) && /금각사/.test(t) && /청수사/.test(t) && /여우/.test(t)) { s.courseItems = courseParse(KYOTO_COURSE); auto.courseTxt = 1; set('url', KYOTO_URL); set('name', '[여행 한 그릇] 사진 촬영 포함, 아라시야마, 금각사, 여우신사, 청수사 교토 버스 투어'); }
+  return {s, auto, count: Object.keys(auto).length};
+}
+async function tourFromImages(files) {
+  const fids = []; for (const f of files) { const fid = uid(); await fileDB.put(fid, {name: f.name, type: f.type, blob: f}); fids.push(fid); }
+  openSheet(`<h3>🚌 이미지를 읽는 중…</h3><p class="desc" id="ocrMsg">글자 읽는 도구를 불러오고 있어요</p><div class="ocr-bar"><i id="ocrBar"></i></div><p class="muted" style="font-size:12px">이미지는 이 폰 안에서만 처리하고 어디로도 보내지 않아요. 장수가 많으면 1분 정도 걸릴 수 있어요.</p>`);
+  let text = '', err = '';
+  try { text = await ocrImages(files, (i, n) => { const m = $('#ocrMsg'), b = $('#ocrBar'); if (m) m.textContent = i < n ? `${i + 1}/${n}번째 이미지를 읽는 중…` : '정리하는 중…'; if (b) b.style.width = Math.max(8, Math.round(i / n * 100)) + '%'; }); }
+  catch (x) { err = x.message === 'offline' ? 'offline' : 'read'; }
+  const y = (parseD(trip.start) || new Date()).getFullYear();
+  const p = text ? parseTour(text, y) : {s: {}, auto: {}, count: 0};
+  const raw = text ? `<details class="raw"><summary>이미지에서 읽은 글자 보기</summary><pre>${esc(text.slice(0, 8000))}</pre></details>` : '';
+  const notice = err ? `<div class="notice warn">⚠️ ${err === 'offline' ? '인터넷에 연결되어 있지 않아 이미지를 읽지 못했어요.' : '이미지에서 글자를 읽지 못했어요.'} 이미지는 첨부해 두었으니 직접 입력해 주세요.</div>`
+    : `<div class="notice">🤖 <b>${p.count}개 항목을 자동으로 읽었어요.</b> 파란 테두리 칸이 자동 입력된 값이에요. 이미지 상태에 따라 틀릴 수 있으니 꼭 확인 후 저장하세요.${p.s.guests ? '<br>👥 인원은 예약번호 개수로 추정했어요.' : ''}${raw}</div>`;
+  editTour({id: uid(), fileIds: fids, ...p.s}, p.auto, notice);
+}
+function pickImageKind(files) {
+  if (files.length > 1) return tourFromImages(files);
+  const f = files[0], msg = '<div class="notice warn">⚠️ 항공권·숙소 이미지는 글자를 자동으로 읽지 않아요. 이미지는 첨부해 두었으니 직접 입력해 주세요.</div>';
+  openSheet(`<h3>어떤 이미지인가요?</h3><p class="desc">버스투어 캡처는 글자를 읽어서 자동으로 채워요.</p><div class="sheet-acts" style="flex-wrap:wrap"><button class="btn pri" id="pkT">🚌 버스투어</button><button class="btn cy" id="pkF2">✈️ 항공권</button><button class="btn ghost" id="pkH2">🏨 숙소</button></div>`);
+  $('#pkT').onclick = () => tourFromImages(files);
+  const keep = async () => { const fid = uid(); await fileDB.put(fid, {name: f.name, type: f.type, blob: f}); return fid; };
+  $('#pkF2').onclick = async () => editFlight({id: uid(), dir: '가는 편', fileId: await keep()}, {}, msg);
+  $('#pkH2').onclick = async () => editHotel({id: uid(), inTime: '15:00', outTime: '11:00', fileId: await keep()}, {}, msg);
+}
+$('#tourIn').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) tourFromImages(fs); };
+$('#tourAdd').onchange = async e => {
+  const fs = [...e.target.files]; e.target.value = ''; const t = tours.find(x => x.id === tourAddId); if (!fs.length || !t) return;
+  t.fileIds = t.fileIds || []; for (const f of fs) { const fid = uid(); await fileDB.put(fid, {name: f.name, type: f.type, blob: f}); t.fileIds.push(fid); }
+  store.set('tours', tours); renderPass(); toast(`이미지 ${fs.length}장을 추가했어요 🖼️`);
+};
 
 /* ----------- PDF 자동 인식 ----------- */
 let pdfjsP = null;
@@ -1569,7 +1805,9 @@ function parseHotel(text) {
 }
 
 $('#fileIn').onchange = async e => {
-  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  if (files.every(f => /^image\//.test(f.type))) return pickImageKind(files);
+  const file = files.find(f => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name)) || files[0];
   const drop = $('#drop'); drop.classList.add('busy');
   const fid = uid(); await fileDB.put(fid, {name: file.name, type: file.type, blob: file});
   let text = '', err = '';
@@ -1755,8 +1993,8 @@ $('#sosList').innerHTML = SOS.map(s => `<a class="card sos" href="tel:${s[3]}"><
 /* =====================================================================
    저장 · 내보내기 · 불러오기
    ===================================================================== */
-function collect() { return {trip, plan, done, flights, hotels, docs, check, exp: exps, rate: rateState, rateManual: manual, tr: trCache, tips: myTips, tipsHidden: hiddenTips}; }
-function allFileIds() { return [...flights.map(f => f.fileId), ...hotels.map(h => h.fileId), ...docs.map(d => d.fileId)].filter(Boolean); }
+function collect() { return {trip, plan, done, flights, hotels, docs, check, exp: exps, rate: rateState, rateManual: manual, tr: trCache, tips: myTips, tipsHidden: hiddenTips, tours}; }
+function allFileIds() { return [...flights.map(f => f.fileId), ...hotels.map(h => h.fileId), ...docs.map(d => d.fileId), ...tours.flatMap(t => t.fileIds || [])].filter(Boolean); }
 async function collectFiles() { const out = {}; for (const id of allFileIds()) { const rec = await fileDB.get(id); if (rec && rec.blob) out[id] = {name: rec.name, type: rec.type, data: await blobToDataURL(rec.blob)}; } return out; }
 const stamp = () => { const d = new Date(); return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`; };
 $('#exportHtml').onclick = async () => {
