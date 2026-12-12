@@ -426,6 +426,9 @@ a{color:inherit;text-decoration:none}
 .show-big .main{font-family:var(--ff-jp);font-size:clamp(26px,8vw,38px);font-weight:700;line-height:1.35;margin:12px 0;word-break:break-word}
 .preview{width:100%;border-radius:16px;border:1px solid var(--line);background:#fff;margin-bottom:12px}
 iframe.preview{height:60dvh}
+.pdfv{max-height:62dvh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:16px;border:1px solid var(--line);background:#e9e5df;margin-bottom:12px}
+.pdfv canvas{display:block;width:100%;height:auto;background:#fff;margin-bottom:8px}
+.pdfv canvas:last-child{margin-bottom:0}
 .toast{position:fixed;z-index:120;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-140%);padding:12px 18px;border-radius:16px;font-size:14px;font-weight:700;
   background:var(--ink);color:var(--bg);box-shadow:var(--shadow-lg);transition:transform .4s cubic-bezier(.3,1.4,.5,1);max-width:calc(100% - 32px);text-align:center}
 .toast.on{transform:translate(-50%,0)}
@@ -656,14 +659,6 @@ footer p{margin:0;font-family:var(--ff-head);font-size:14px;letter-spacing:.06em
 .dday::after{content:"";position:absolute;right:42px;top:-26px;width:6px;height:12px;border-radius:3px;background:linear-gradient(#ecc58d,#b9843f);z-index:3;box-shadow:0 0 0 1.5px #7a4426}
 @keyframes swing{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
 
-/* 노렌(暖簾) — 빠른 도구 */
-.quick::before{content:"";grid-column:1/-1;height:58px;margin-bottom:-2px;transform-origin:50% 0;animation:noren 5s ease-in-out infinite;
-  background:
-   linear-gradient(#8a5430,#c58b55 60%,#7a4426) 0 0/100% 7px no-repeat,
-   repeating-linear-gradient(90deg,#27406b 0 calc(25% - 4px),transparent calc(25% - 4px) 25%);
-  -webkit-mask:linear-gradient(#000 0 0),radial-gradient(circle at 50% 0,#000 0 100%);-webkit-mask-composite:source-over}
-[data-mode="dark"] .quick::before{filter:brightness(1.25) saturate(1.15)}
-@keyframes noren{0%,100%{transform:skewX(1.6deg)}50%{transform:skewX(-1.6deg)}}
 .qt{border-radius:6px 6px 20px 20px}
 
 /* 후스마 전환 */
@@ -762,7 +757,7 @@ footer::before,footer::after{content:"";position:absolute;top:30px;width:58px;he
   -webkit-mask:radial-gradient(circle at 50% 100%,#000 0 98%,transparent 100%);mask:radial-gradient(circle at 50% 100%,#000 0 98%,transparent 100%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
 footer::before{left:calc(50% - 120px);transform:rotate(-20deg)}
 footer::after{right:calc(50% - 120px);transform:rotate(20deg)}
-@media (prefers-reduced-motion:reduce){.dday,.dday::before,.quick::before,#intro,#intro *{animation:none!important}#intro{display:none}}
+@media (prefers-reduced-motion:reduce){.dday,.dday::before,#intro,#intro *{animation:none!important}#intro{display:none}}
 
 /* 좁은 화면(갤럭시 등)에서 제목·버튼이 줄바꿈되지 않게 */
 .sec-title h3,.sec-title .chip,.sec-title label,.sec-title button{white-space:nowrap}
@@ -1239,7 +1234,7 @@ const VIEWS = ['home','plan','pass','tools'];
 let curView = 'home';
 function go(v, sub, fromPop) {
   const from = VIEWS.indexOf(curView), to = VIEWS.indexOf(v);
-  if (v !== curView && typeof fusuma === 'function') fusuma();
+  if (v !== curView && typeof fusuma === 'function') fusuma(v);
   $$('.view').forEach(s => s.classList.remove('active','from-left'));
   const el = $('#view-' + v); el.classList.add('active'); if (to < from) el.classList.add('from-left');
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
@@ -1755,10 +1750,27 @@ $('#docIn').onchange = async e => { const file = e.target.files[0]; e.target.val
 
 async function openFile(id) {
   const rec = await fileDB.get(id); if (!rec || !rec.blob) { toast('파일을 찾을 수 없어요'); return; }
-  const url = URL.createObjectURL(rec.blob), isImg = /^image\//.test(rec.type);
-  openSheet(`<h3>📎 ${esc(rec.name)}</h3><p class="desc">미리보기가 안 보이면 ‘새 탭에서 열기’를 눌러주세요.</p>
-    ${isImg ? `<img class="preview" src="${url}" alt="">` : `<iframe class="preview" src="${url}" title="문서 미리보기"></iframe>`}
+  const url = URL.createObjectURL(rec.blob), isImg = /^image\//.test(rec.type), isPdf = /pdf/i.test(rec.type) || /\.pdf$/i.test(rec.name || '');
+  const body = isImg ? `<img class="preview" src="${url}" alt="">` : isPdf ? `<div class="pdfv" id="pdfv"><p class="muted" style="padding:28px;text-align:center">PDF를 불러오는 중이에요…</p></div>` : `<iframe class="preview" src="${url}" title="문서 미리보기"></iframe>`;
+  openSheet(`<h3>📎 ${esc(rec.name)}</h3><p class="desc">${isPdf ? '위아래로 넘겨 보세요 · 두 손가락으로 확대할 수 있어요' : '미리보기가 안 보이면 ‘새 탭에서 열기’를 눌러주세요.'}</p>
+    ${body}
     <div class="sheet-acts"><a class="btn pri" href="${url}" target="_blank" rel="noopener">새 탭에서 열기</a><a class="btn ghost" href="${url}" download="${esc(rec.name)}">저장</a></div>`);
+  if (isPdf) renderPdfView(rec.blob, $('#pdfv'), url);
+}
+/* PDF를 직접 그려서 보여줘요 (폰 브라우저는 PDF를 안에서 못 여는 경우가 많아서) */
+async function renderPdfView(blob, box, url) {
+  if (!box) return;
+  try {
+    const L = await loadPdfJs(), doc = await L.getDocument({data: await blob.arrayBuffer()}).promise;
+    const w = box.clientWidth || 320, dpr = Math.min(2.5, window.devicePixelRatio || 1.5); box.innerHTML = '';
+    for (let n = 1; n <= doc.numPages; n++) {
+      const page = await doc.getPage(n), v0 = page.getViewport({scale: 1}), vp = page.getViewport({scale: w / v0.width * dpr});
+      const cv = document.createElement('canvas'); cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+      await page.render({canvasContext: cv.getContext('2d'), viewport: vp}).promise; box.appendChild(cv);
+    }
+  } catch (e) {
+    box.innerHTML = `<p class="muted" style="padding:20px;text-align:center;line-height:1.6">미리보기를 불러오지 못했어요 (인터넷이 필요해요).<br>아래 <b>저장</b> 버튼으로 받아서 열어 주세요.</p>`;
+  }
 }
 
 /* 공통 폼 */
@@ -2468,8 +2480,12 @@ $('#themeBtn').onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]
    ===================================================================== */
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let fzReady = false; setTimeout(() => fzReady = true, 900);
-function fusuma() {
+function fusuma(view) {
   const el = $('#fusuma'); if (!el || REDUCE || !fzReady || !el.animate) return;
+  /* 탭마다 하루에 한 번씩, 그날 그 탭에 처음 들어갈 때만 */
+  const day = new Date().toLocaleDateString('sv');
+  try { let st = JSON.parse(localStorage.getItem('osk-fz') || 'null'); if (!st || st.d !== day || !Array.isArray(st.v)) st = {d: day, v: []};
+    if (st.v.includes(view)) return; st.v.push(view); localStorage.setItem('osk-fz', JSON.stringify(st)); } catch (e) {}
   el.getAnimations({subtree: true}).forEach(a => a.cancel());
   el.classList.add('on');
   const [a, b] = el.querySelectorAll('i'), c = el.querySelector('b');
