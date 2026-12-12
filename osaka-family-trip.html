@@ -620,9 +620,159 @@ footer p{margin:0;font-family:var(--ff-head);font-size:14px;letter-spacing:.06em
 [data-mode="dark"] #themeBtn{background:rgba(26,20,60,.7);color:#f4eeff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .drop{background:color-mix(in srgb,var(--sakura) 13%,var(--card-solid));border-color:color-mix(in srgb,var(--shu) 55%,transparent)}
 [data-mode="dark"] .drop{background:color-mix(in srgb,var(--violet) 12%,var(--card-solid))}
+
+/* =====================================================================
+   v3 · 풀 리뉴얼 — 에마 카드 · 두루마리 D-day · 노렌 · 후스마 전환 · 도리이 오프닝
+   ===================================================================== */
+:root[data-mode="light"]{--paper:linear-gradient(180deg,#fffaf0,#f8ebd3);--ema:linear-gradient(165deg,#fff3da,#f4dcb3);--roof:#e2bd83;--fl:rgba(120,70,50,.22);--paper2:#fbf1e1}
+:root[data-mode="dark"]{--paper:linear-gradient(180deg,#2a1f55,#1b1442);--ema:linear-gradient(165deg,#2b2058,#1c1544);--roof:#463478;--fl:rgba(180,160,255,.22);--paper2:#1d1646}
+
+/* 에마(絵馬) 일정 카드 */
+.tl-card{margin-top:15px;border-radius:8px 8px 20px 20px;background:var(--ema);border:1.5px solid color-mix(in srgb,var(--roof) 80%,#7a4a2b);
+  box-shadow:0 12px 22px -14px rgba(90,45,30,.55),inset 0 0 0 3px color-mix(in srgb,#fff 28%,transparent)}
+[data-mode="dark"] .tl-card{border-color:#5b4795;box-shadow:0 14px 26px -14px #000,inset 0 0 0 3px rgba(255,255,255,.04)}
+.tl-card::before{content:"";position:absolute;left:-1.5px;right:-1.5px;top:-16px;height:17px;background:var(--roof);
+  clip-path:polygon(0 100%,12% 42%,50% 0,88% 42%,100% 100%)}
+.tl-card::after{content:"";position:absolute;left:50%;top:-9px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--shu)}
+.tl-card .tl-head h4{font-family:var(--ff-head);font-weight:800}
+.tl-item.done .tl-card{opacity:.7}
+.tl-item.thud .tl-card{animation:thud .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes thud{0%{transform:scale(1)}25%{transform:scale(.955) rotate(-.6deg)}60%{transform:scale(1.015)}100%{transform:none}}
+.stamp{position:relative;overflow:visible}
+.stamp .hanko{font-size:19px;width:36px;height:36px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 4px 10px -4px var(--shu)}
+.stamp .ink{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:3px solid var(--shu);pointer-events:none;animation:ink .65s ease-out forwards}
+@keyframes ink{from{transform:scale(.6);opacity:.9}to{transform:scale(3.4);opacity:0}}
+
+/* 두루마리 D-day + 부적 */
+.dday{border-radius:5px;overflow:visible;padding:22px 34px;margin-inline:10px;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;transform-origin:center;animation:unroll 1.1s .35s cubic-bezier(.2,.9,.2,1) both;
+  background:
+   linear-gradient(90deg,#5e3019 0,#a8693c 5px,#ecc58d 9px,#a8693c 14px,#7a4426 18px,transparent 18px,transparent calc(100% - 18px),#7a4426 calc(100% - 18px),#a8693c calc(100% - 14px),#ecc58d calc(100% - 9px),#a8693c calc(100% - 5px),#5e3019 100%),
+   var(--paper)}
+@keyframes unroll{from{transform:scaleX(.12);opacity:0}40%{opacity:1}to{transform:none}}
+.dday-info,.dday-num,.dday>div{position:relative;z-index:1}
+.dday::before{content:"御守";writing-mode:vertical-rl;position:absolute;right:30px;top:-18px;width:30px;height:62px;border-radius:3px 3px 13px 13px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#e0452f,#a8231a);color:#fff;font:800 12px/1 var(--ff-head);letter-spacing:.14em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 8px 14px -8px #7a1a12;
+  transform-origin:50% -8px;animation:swing 3.8s ease-in-out infinite;z-index:3}
+.dday::after{content:"";position:absolute;right:42px;top:-26px;width:6px;height:12px;border-radius:3px;background:linear-gradient(#ecc58d,#b9843f);z-index:3;box-shadow:0 0 0 1.5px #7a4426}
+@keyframes swing{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+
+/* 노렌(暖簾) — 빠른 도구 */
+.quick::before{content:"";grid-column:1/-1;height:58px;margin-bottom:-2px;transform-origin:50% 0;animation:noren 5s ease-in-out infinite;
+  background:
+   linear-gradient(#8a5430,#c58b55 60%,#7a4426) 0 0/100% 7px no-repeat,
+   radial-gradient(circle at 12.5% 34px,transparent 0 7px,rgba(255,255,255,.92) 7.5px 9px,transparent 9.5px),
+   radial-gradient(circle at 37.5% 34px,transparent 0 7px,rgba(255,255,255,.92) 7.5px 9px,transparent 9.5px),
+   radial-gradient(circle at 62.5% 34px,transparent 0 7px,rgba(255,255,255,.92) 7.5px 9px,transparent 9.5px),
+   radial-gradient(circle at 87.5% 34px,transparent 0 7px,rgba(255,255,255,.92) 7.5px 9px,transparent 9.5px),
+   repeating-linear-gradient(90deg,#27406b 0 calc(25% - 4px),transparent calc(25% - 4px) 25%);
+  -webkit-mask:linear-gradient(#000 0 0),radial-gradient(circle at 50% 0,#000 0 100%);-webkit-mask-composite:source-over}
+[data-mode="dark"] .quick::before{filter:brightness(1.25) saturate(1.15)}
+@keyframes noren{0%,100%{transform:skewX(1.6deg)}50%{transform:skewX(-1.6deg)}}
+.qt{border-radius:6px 6px 20px 20px}
+
+/* 후스마 전환 */
+#fusuma{position:fixed;inset:0;z-index:90;pointer-events:none;display:none;overflow:hidden}
+#fusuma.on{display:block}
+#fusuma i{position:absolute;top:0;bottom:0;width:50.4%;overflow:hidden;
+  background:
+   radial-gradient(ellipse 70% 7% at 28% 20%,rgba(255,255,255,.6),transparent 72%),
+   radial-gradient(ellipse 80% 6% at 72% 40%,rgba(255,255,255,.5),transparent 72%),
+   radial-gradient(ellipse 70% 7% at 32% 62%,rgba(255,255,255,.55),transparent 72%),
+   radial-gradient(ellipse 80% 6% at 68% 84%,rgba(255,255,255,.45),transparent 72%),
+   linear-gradient(100deg,rgba(255,255,255,.18),transparent 30%,rgba(120,70,0,.12)),
+   linear-gradient(180deg,#f6dc94,#e9bd5c 48%,#f3d27f);
+  box-shadow:0 0 40px rgba(0,0,0,.35),inset 0 0 0 5px #3a1d14,inset 0 0 0 7px #c99a3b}
+[data-mode="dark"] #fusuma i{background:
+   radial-gradient(ellipse 70% 7% at 28% 20%,rgba(255,200,120,.28),transparent 72%),
+   radial-gradient(ellipse 80% 6% at 72% 40%,rgba(255,200,120,.22),transparent 72%),
+   radial-gradient(ellipse 70% 7% at 32% 62%,rgba(255,200,120,.26),transparent 72%),
+   radial-gradient(ellipse 80% 6% at 68% 84%,rgba(255,200,120,.2),transparent 72%),
+   linear-gradient(180deg,#2d2263,#1a1342 55%,#2a1c58)}
+#fusuma i:nth-child(1){left:0}
+#fusuma i:nth-child(2){right:0}
+#fusuma i svg{position:absolute;top:6px;width:88%;pointer-events:none;opacity:.95}
+#fusuma i:nth-child(1) svg{left:6px}
+#fusuma i:nth-child(2) svg{right:6px;transform:scaleX(-1)}
+#fusuma i::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c99a3b 60%,#6e4a12);box-shadow:0 0 0 3px #3a1d14,0 3px 6px rgba(0,0,0,.4)}
+#fusuma i:nth-child(1)::after{right:18px}
+#fusuma i:nth-child(2)::after{left:18px}
+#fusuma b{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f05a43,#c4281b);color:#fff;font:800 44px/1 var(--ff-head);
+  box-shadow:0 0 0 4px #ffe9a8,0 0 0 8px #3a1d14,0 0 50px rgba(217,56,42,.8);z-index:2}
+
+
+/* 문 장식: 금빛 파도 · 반짝이 · 빛 번쩍임 · 후광 */
+#fusuma{--wg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg fill='none' stroke='%237a4a10' stroke-width='1.4'%3E%3Ccircle cx='17' cy='17' r='16'/%3E%3Ccircle cx='17' cy='17' r='10'/%3E%3Ccircle cx='17' cy='17' r='4'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='34' cy='0' r='16'/%3E%3Ccircle cx='0' cy='34' r='16'/%3E%3Ccircle cx='34' cy='34' r='16'/%3E%3C/g%3E%3C/svg%3E")}
+[data-mode="dark"] #fusuma{--wg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg fill='none' stroke='%23e8c46a' stroke-width='1.4'%3E%3Ccircle cx='17' cy='17' r='16'/%3E%3Ccircle cx='17' cy='17' r='10'/%3E%3Ccircle cx='17' cy='17' r='4'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='34' cy='0' r='16'/%3E%3Ccircle cx='0' cy='34' r='16'/%3E%3Ccircle cx='34' cy='34' r='16'/%3E%3C/g%3E%3C/svg%3E")}
+#fusuma i::before{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:var(--wg);background-size:34px 34px;opacity:.5;-webkit-mask:linear-gradient(transparent,#000 55%);mask:linear-gradient(transparent,#000 55%)}
+#fusuma s{position:absolute;display:block;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:tw 1.5s ease-in-out infinite;filter:drop-shadow(0 0 3px #fff)}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+#fusuma u{position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-130%) skewX(-18deg);animation:sheen 1.7s .15s ease-in-out forwards;pointer-events:none}
+@keyframes sheen{to{transform:translateX(330%) skewX(-18deg)}}
+#fusuma b::before{content:"";position:absolute;inset:-78px;border-radius:50%;z-index:-1;background:repeating-conic-gradient(rgba(255,233,168,.65) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 50px,#000 54px,transparent 104px);mask:radial-gradient(circle,transparent 0 50px,#000 54px,transparent 104px);animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#fusuma s,#fusuma u,#fusuma b::before{animation:none}}
+
+/* 도리이 오프닝 */
+#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;overflow:hidden;animation:introOut .7s 3.1s forwards;
+  background:radial-gradient(circle at 50% 55%,#ee5a43 0 22%,#f6c3c6 23% 55%,#fbe5d2 100%)}
+[data-mode="dark"] #intro{background:radial-gradient(circle at 50% 55%,#ff3d7f 0 16%,#3f1465 40%,#070518 100%)}
+#intro svg{width:min(62vw,250px);overflow:visible;color:#d9382a;animation:gate 3s cubic-bezier(.6,0,.2,1) forwards}
+[data-mode="dark"] #intro svg{color:#ff5a45;filter:drop-shadow(0 0 14px #ff3d7f)}
+#intro svg>*{transform-box:fill-box;transform-origin:50% 100%;animation:pillar .7s cubic-bezier(.2,1,.3,1) both}
+#intro svg .b1{animation-delay:.1s;transform-origin:0 0}#intro svg .b2{animation-delay:.3s}#intro svg .p1{animation-delay:.5s}#intro svg .p2{animation-delay:.6s}#intro svg .b3{animation-delay:.8s}
+#intro p{margin:18px 0 0;font:800 22px/1.2 var(--ff-head);letter-spacing:.3em;color:#fff;text-shadow:0 2px 14px rgba(150,25,45,.55);opacity:0;animation:fadeUp .9s 1s forwards}
+#intro small{display:block;margin-top:8px;font:500 12px var(--ff-jp);letter-spacing:.2em;color:#fff;opacity:0;animation:fadeUp .9s 1.4s forwards}
+@keyframes pillar{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes gate{0%,52%{transform:scale(1)}100%{transform:scale(11);opacity:0}}
+@keyframes fadeUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes introOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+/* 시간대 인사 + 시간대별 하늘(라이트) */
+.greet{display:inline-block;margin:0 0 12px;padding:5px 14px;border-radius:99px;font:700 12px var(--ff-jp);letter-spacing:.06em;background:rgba(255,255,255,.72);color:#3a2330;border:1px solid rgba(217,56,42,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeUp .8s .5s both}
+[data-mode="dark"] .greet{background:rgba(26,20,60,.6);color:#f4eeff;border-color:rgba(255,255,255,.2)}
+[data-mode="light"][data-tod="dawn"] .hero{background:linear-gradient(180deg,#f8c3d0 0%,#fcd9d0 35%,#fff0da 68%,var(--bg) 100%)}
+[data-mode="light"][data-tod="dawn"] .hero .sun{top:112px;background:radial-gradient(circle,#f7a06a 0 44%,rgba(247,160,106,.4) 45% 60%,rgba(247,160,106,.14) 61% 74%,transparent 75%)}
+[data-mode="light"][data-tod="dusk"] .hero{background:linear-gradient(180deg,#9a5a8a 0%,#e8798a 34%,#f6a77f 66%,#fbd7a8 88%,var(--bg) 100%)}
+[data-mode="light"][data-tod="dusk"] .hero .sun{top:132px;background:radial-gradient(circle,#e6432f 0 44%,rgba(230,67,47,.45) 45% 60%,rgba(230,67,47,.16) 61% 74%,transparent 75%)}
+[data-mode="light"][data-tod="dusk"] .hero svg.day{filter:sepia(.25) saturate(1.1) brightness(.92)}
+[data-mode="light"][data-tod="night"] .hero{background:linear-gradient(180deg,#1d2150 0%,#4a3a82 40%,#a3578b 72%,#f0a28f 92%,var(--bg) 100%)}
+[data-mode="light"][data-tod="night"] .hero .sun{top:96px;width:min(60vw,230px);background:radial-gradient(circle,rgba(255,240,184,.78) 0 38%,rgba(255,240,184,.22) 39% 58%,rgba(255,240,184,.08) 59% 74%,transparent 75%)}
+[data-mode="light"][data-tod="night"] .neon-sub,[data-mode="light"][data-tod="night"] .hero-ko,[data-mode="light"][data-tod="dusk"] .neon-sub,[data-mode="light"][data-tod="dusk"] .hero-ko{text-shadow:0 1px 8px rgba(30,20,70,.75)}
+[data-mode="light"][data-tod="night"] .hero svg.day{filter:brightness(.55) saturate(.8) hue-rotate(12deg)}
+[data-mode="light"][data-tod="night"] .neon-sub,[data-mode="light"][data-tod="dusk"] .neon-sub{color:#fff}
+[data-mode="light"][data-tod="night"] .hero-ko,[data-mode="light"][data-tod="dusk"] .hero-ko{color:#fff}
+
+/* 다층 시차 */
+#cityDay .ly{will-change:transform}
+#dFar{transform:translateY(calc(var(--sy,0px)*.38))}
+#dMid{transform:translateY(calc(var(--sy,0px)*.22))}
+#dNear{transform:translateY(calc(var(--sy,0px)*.07))}
+.hero .cloud.c1{transform:translateY(calc(var(--sy,0px)*.3))}
+.hero svg.branch{translate:0 calc(var(--sy,0px)*-.22)}
+
+/* 체크리스트 꽃 피움 */
+.box{position:relative;overflow:visible}
+.chk.on .box{background:color-mix(in srgb,var(--sakura) 35%,var(--card-solid));border-color:var(--sakura);font-size:0}
+.chk.on .box::after{content:"🌸";font-size:16px;animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
+.bloom{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;pointer-events:none;animation:bloom .9s ease-out forwards}
+.bloom i{position:absolute;left:50%;top:50%;width:14px;height:22px;margin:-22px 0 0 -7px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:#f6a9c2;transform-origin:50% 100%}
+@keyframes bloom{0%{transform:scale(.2) rotate(0);opacity:1}70%{opacity:1}100%{transform:scale(1.5) rotate(70deg);opacity:0}}
+.sk{position:fixed;z-index:120;width:11px;height:14px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;pointer-events:none;background:#f9a9c3}
+
+/* 푸터 부채 */
+footer{position:relative}
+footer::before,footer::after{content:"";position:absolute;top:30px;width:58px;height:58px;
+  background:conic-gradient(from -50deg at 50% 100%,var(--shu) 0 20deg,#fffaf0 0 40deg,var(--shu) 0 60deg,#fffaf0 0 80deg,var(--shu) 0 100deg,transparent 0);
+  -webkit-mask:radial-gradient(circle at 50% 100%,#000 0 98%,transparent 100%);mask:radial-gradient(circle at 50% 100%,#000 0 98%,transparent 100%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+footer::before{left:calc(50% - 120px);transform:rotate(-20deg)}
+footer::after{right:calc(50% - 120px);transform:rotate(20deg)}
+@media (prefers-reduced-motion:reduce){.dday,.dday::before,.quick::before,#intro,#intro *{animation:none!important}#intro{display:none}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div><svg viewBox="0 0 120 80"><g fill="currentColor"><path class="b1" d="M0 16Q60 2 120 16L114 29Q60 17 6 29Z"/><rect class="b2" x="13" y="34" width="94" height="7" rx="1"/><rect class="p1" x="21" y="28" width="11" height="52" rx="1"/><rect class="p2" x="88" y="28" width="11" height="52" rx="1"/><rect class="b3" x="55" y="23" width="10" height="13" rx="1"/></g></svg><p>ようこそ</p><small>大阪へ</small></div></div>
+<script>try{if(sessionStorage.getItem('osk-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('intro').remove();else sessionStorage.setItem('osk-intro','1')}catch(e){}</script>
 <noscript><div style="position:sticky;top:0;z-index:999;margin:0;padding:16px 18px;background:#ff2e6a;color:#fff;font:700 15px/1.6 system-ui,sans-serif;text-align:center">
 ⚠️ 지금은 미리보기 화면이라 일정·바우처·도구가 보이지 않아요.<br>파일을 저장한 뒤 <u>Safari 또는 Chrome</u>으로 열어주세요.</div></noscript>
 <div class="app">
@@ -643,6 +793,7 @@ footer p{margin:0;font-family:var(--ff-head);font-size:14px;letter-spacing:.06em
       <canvas class="petals" id="petals"></canvas>
       <svg class="branch" id="branch" viewBox="0 0 250 150" aria-hidden="true"></svg>
       <div class="hero-top">
+        <div class="greet" id="greet"></div>
         <h1 class="neon-title" aria-label="오사카"><span>大</span><span>阪</span></h1>
         <p class="neon-sub">OSAKA</p>
         <p class="hero-ko" id="heroKo"></p>
@@ -835,6 +986,7 @@ footer p{margin:0;font-family:var(--ff-head);font-size:14px;letter-spacing:.06em
 
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
+<div id="fusuma" aria-hidden="true"><i></i><i></i><b>福</b></div>
 <div class="toast" id="toast"></div>
 <canvas id="confetti"></canvas>
 
@@ -1086,6 +1238,7 @@ const VIEWS = ['home','plan','pass','tools'];
 let curView = 'home';
 function go(v, sub, fromPop) {
   const from = VIEWS.indexOf(curView), to = VIEWS.indexOf(v);
+  if (v !== curView && typeof fusuma === 'function') fusuma();
   $$('.view').forEach(s => s.classList.remove('active','from-left'));
   const el = $('#view-' + v); el.classList.add('active'); if (to < from) el.classList.add('from-left');
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
@@ -1200,12 +1353,12 @@ function buildDay() {
   svg.innerHTML = `<defs><linearGradient id="dRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ee"/><stop offset="1" stop-color="#8bbfd2"/></linearGradient>
       <linearGradient id="dMist" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     <style>.rp{animation:rpl 3.4s ease-in-out infinite}@keyframes rpl{50%{transform:translateX(5px);opacity:.5}}.ms{animation:msl 18s ease-in-out infinite alternate}@keyframes msl{to{transform:translateX(24px)}}</style>
-    <path d="M0 168 Q50 138 100 158 T200 150 T300 162 T400 142 V206 H0Z" fill="#e6c4d6" opacity=".8"/>
+    <g id="dFar" class="ly"><path d="M0 168 Q50 138 100 158 T200 150 T300 162 T400 142 V206 H0Z" fill="#e6c4d6" opacity=".8"/>
     <path d="M0 186 Q70 162 140 180 T270 174 T400 182 V206 H0Z" fill="#d6a9c3" opacity=".85"/>
-    <g class="ms"><rect x="-30" y="150" width="190" height="9" rx="4.5" fill="url(#dMist)"/><rect x="170" y="164" width="240" height="8" rx="4" fill="url(#dMist)"/></g>
-    ${castle}${tree(262, 206, 1, 0)}${tree(14, 206, .8, 3)}${torii}${tree(384, 206, .75, 5)}
-    <rect x="0" y="206" width="400" height="34" fill="url(#dRiver)"/>
-    <g fill="#fff"><rect class="rp" x="60" y="213" width="46" height="2" opacity=".8"/><rect class="rp" x="90" y="223" width="30" height="2" opacity=".6" style="animation-delay:-1s"/><rect class="rp" x="250" y="215" width="54" height="2" opacity=".8" style="animation-delay:-2s"/><rect class="rp" x="320" y="225" width="36" height="2" opacity=".55" style="animation-delay:-.5s"/></g>`;
+    <g class="ms"><rect x="-30" y="150" width="190" height="9" rx="4.5" fill="url(#dMist)"/><rect x="170" y="164" width="240" height="8" rx="4" fill="url(#dMist)"/></g></g>
+    <g id="dMid" class="ly">${castle}${tree(262, 206, 1, 0)}</g><g id="dNear" class="ly">${tree(14, 206, .8, 3)}${torii}${tree(384, 206, .75, 5)}</g>
+    <g id="dRiv"><rect x="0" y="206" width="400" height="34" fill="url(#dRiver)"/>
+    <g fill="#fff"><rect class="rp" x="60" y="213" width="46" height="2" opacity=".8"/><rect class="rp" x="90" y="223" width="30" height="2" opacity=".6" style="animation-delay:-1s"/><rect class="rp" x="250" y="215" width="54" height="2" opacity=".8" style="animation-delay:-2s"/><rect class="rp" x="320" y="225" width="36" height="2" opacity=".55" style="animation-delay:-.5s"/></g></g>`;
   // 벚나무 가지
   const br = $('#branch'); if (br) {
     let b = `<path d="M250 6 C196 12 150 26 104 62 S36 112 6 138" stroke="#5e3f40" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M160 24 C150 44 138 56 118 62" stroke="#5e3f40" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M96 66 C90 86 76 98 60 104" stroke="#5e3f40" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
@@ -2308,6 +2461,60 @@ function applyTheme(t) { if (t === 'auto') document.documentElement.removeAttrib
 let theme = store.get('theme', 'auto'); applyTheme(theme);
 $('#themeBtn').onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; store.set('theme', theme); applyTheme(theme); toast({auto: '테마: 기기 설정 따르기', light: '테마: 라이트', dark: '테마: 다크'}[theme]); };
 
+
+/* =====================================================================
+   v3 · 후스마 전환 · 시간대 · 도장/꽃 연출
+   ===================================================================== */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fzReady = false; setTimeout(() => fzReady = true, 900);
+function fusuma() {
+  const el = $('#fusuma'); if (!el || REDUCE || !fzReady || !el.animate) return;
+  el.getAnimations({subtree: true}).forEach(a => a.cancel());
+  el.classList.add('on');
+  const [a, b] = el.querySelectorAll('i'), c = el.querySelector('b');
+  if (!a.firstChild) { const br = $('#branch'); if (br) [a, b].forEach(p => { const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 250 150'); sv.innerHTML = br.innerHTML; p.appendChild(sv); }); [a, b].forEach(p => { for (let k = 0; k < 14; k++) { const st = document.createElement('s'), z = 6 + Math.random() * 9; st.style.cssText = `left:${6 + Math.random() * 84}%;top:${4 + Math.random() * 90}%;width:${z}px;height:${z}px;animation-delay:${(Math.random() * 1.6).toFixed(2)}s`; p.appendChild(st); } p.appendChild(document.createElement('u')); }); }
+  const o = {duration: 1600, delay: 250, easing: 'cubic-bezier(.6,0,.25,1)', fill: 'both'};
+  a.animate([{transform: 'translateX(0)'}, {transform: 'translateX(-102%)'}], o);
+  b.animate([{transform: 'translateX(0)'}, {transform: 'translateX(102%)'}], o);
+  const an = c.animate([{transform: 'scale(1) rotate(0)', opacity: 1}, {transform: 'scale(.4) rotate(90deg)', opacity: 0}], {...o, duration: 1200});
+  an.onfinish = () => {}; clearTimeout(fusuma._t); fusuma._t = setTimeout(() => el.classList.remove('on'), 2100);
+}
+function setTod() {
+  const h = new Date().getHours(), t = h >= 5 && h < 8 ? 'dawn' : h < 16 && h >= 8 ? 'day' : h >= 16 && h < 19 ? 'dusk' : 'night';
+  document.documentElement.setAttribute('data-tod', t);
+  const g = {dawn: ['朝', 'おはようございます', '좋은 아침이에요'], day: ['昼', 'こんにちは', '좋은 하루예요'], dusk: ['夕', '夕焼けですね', '노을이 예뻐요'], night: ['夜', 'こんばんは', '좋은 밤이에요']}[t];
+  const el = $('#greet'); if (el) el.textContent = `${g[0]} · ${g[1]} · ${g[2]}`;
+}
+function sakuraBurst(x, y, n = 22) {
+  if (REDUCE || !document.body.animate) return;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i'); p.className = 'sk'; p.style.left = x + 'px'; p.style.top = y + 'px';
+    p.style.background = ['#f9a9c3', '#f4a3bd', '#fbd8e3', '#ee8fae', '#ffd27a'][i % 5]; document.body.appendChild(p);
+    const ang = Math.random() * Math.PI * 2, d = 60 + Math.random() * 130, dx = Math.cos(ang) * d, dy = Math.sin(ang) * d - 50;
+    p.animate([{transform: 'translate(0,0) rotate(0) scale(.5)', opacity: 1}, {transform: `translate(${dx}px,${dy}px) rotate(${Math.random() * 300}deg) scale(1)`, opacity: 1, offset: .55}, {transform: `translate(${dx * 1.15}px,${dy + 150}px) rotate(${Math.random() * 600}deg) scale(.8)`, opacity: 0}], {duration: 1100 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.3,1)'}).onfinish = () => p.remove();
+  }
+}
+/* 일정 완료: 쿵 찍히는 도장 + 오늘 일정 다 끝내면 벚꽃 폭죽 */
+$('#timeline').addEventListener('click', e => {
+  const s = e.target.closest('[data-stamp]'); if (!s) return;
+  const li = s.closest('.tl-item'); if (!li || !li.classList.contains('done')) return;
+  li.classList.remove('thud'); void li.offsetWidth; li.classList.add('thud');
+  const r = document.createElement('i'); r.className = 'ink'; s.appendChild(r); setTimeout(() => r.remove(), 700);
+  const items = plan[curDay] || [];
+  if (items.length && items.every(x => done[x.id])) { const b = s.getBoundingClientRect(); sakuraBurst(b.left + b.width / 2, b.top + b.height / 2, 30); toast('오늘 일정 끝! 수고했어요 🌸'); }
+});
+/* 체크리스트: 체크하면 꽃이 피어나요 */
+$('#ckList').addEventListener('click', e => {
+  const row = e.target.closest('[data-ck]'); if (!row || e.target.closest('[data-ckdel]')) return;
+  const id = row.dataset.ck, it = check.find(x => x.id === id); if (!it || !it.on) return;
+  const box = document.querySelector(`.chk[data-ck="${id}"] .box`); if (!box) return;
+  const bl = document.createElement('span'); bl.className = 'bloom';
+  bl.innerHTML = [0, 72, 144, 216, 288].map(a => `<i style="transform:rotate(${a}deg)"></i>`).join('');
+  box.appendChild(bl); setTimeout(() => bl.remove(), 950);
+  const b = box.getBoundingClientRect(); if (check.every(x => x.on)) sakuraBurst(b.left + 13, b.top + 13, 34);
+});
+$('#intro') && $('#intro').addEventListener('click', e => { e.currentTarget.style.animation = 'introOut .35s forwards'; });
+
 function confetti() {
   const cv = $('#confetti'), ctx = cv.getContext('2d'); if (!ctx || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const W = cv.width = innerWidth, H = cv.height = innerHeight, cols = ['#ff2e6a', '#ffa412', '#0fb8d4', '#7c4dff', '#ffd23f'];
@@ -2323,7 +2530,7 @@ function confetti() {
   histInit();
   trCache = store.get('tr', trCache);
   if (pendingFiles) await restoreFiles(pendingFiles);
-  buildHero(); buildDay(); bokeh(); petals(); buildTicker(); initParallax();
+  setTod(); buildHero(); buildDay(); bokeh(); petals(); buildTicker(); initParallax();
   renderHome(); renderPlan(); renderPass(); fillDaySelect(); renderBudget(); renderCheck(); renderRate(); updateSaved();
   const t = store.get('tab', 'home'); if (VIEWS.includes(t) && t !== 'home') go(t);
   observe();
